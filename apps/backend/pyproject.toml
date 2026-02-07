@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "localai-backend"
+version = "0.1.0"
+description = "FastAPI backend for LocalAI desktop app"
+authors = [{ name = "LocalAI" }]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi",
+  "uvicorn[standard]",
+  "pydantic",
+  "pydantic-settings",
+  "requests",
+  "python-multipart",
+  "aiofiles",
+  "tqdm",
+  "typing-extensions",
+  "pillow"
+]
+
+[project.optional-dependencies]
+generation = [
+  "torch",
+  "diffusers",
+  "transformers",
+  "safetensors",
+  "accelerate"
+]
+
+[tool.setuptools]
+packages = ["app", "app.routes", "app.services", "app.models", "app.utils"]

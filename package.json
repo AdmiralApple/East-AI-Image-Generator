@@ -1,0 +1,12 @@
+{
+  "name": "localai-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "concurrently \"cd apps/backend && uvicorn app.main:app --reload --port 11434\" \"cd apps/desktop && npm run dev:tauri\"",
+    "build": "cd apps/desktop && npm run build:tauri"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}

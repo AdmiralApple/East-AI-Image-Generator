@@ -1,0 +1,45 @@
+Metadata-Version: 2.4
+Name: localai-backend
+Version: 0.1.0
+Summary: FastAPI backend for LocalAI desktop app
+Author: LocalAI
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi
+Requires-Dist: uvicorn[standard]
+Requires-Dist: pydantic
+Requires-Dist: pydantic-settings
+Requires-Dist: requests
+Requires-Dist: python-multipart
+Requires-Dist: aiofiles
+Requires-Dist: tqdm
+Requires-Dist: typing-extensions
+Requires-Dist: pillow
+Provides-Extra: generation
+Requires-Dist: torch; extra == "generation"
+Requires-Dist: diffusers; extra == "generation"
+Requires-Dist: transformers; extra == "generation"
+Requires-Dist: safetensors; extra == "generation"
+Requires-Dist: accelerate; extra == "generation"
+
+# LocalAI Backend
+
+FastAPI backend serving generation and download endpoints for the LocalAI desktop app.
+
+## Run
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -e .[generation]
+uvicorn app.main:app --reload --port 11434
+```
+
+## Environment
+- `LOCALAI_HOME` – base directory for models and outputs (default `~/Pictures/LocalAIApp`).
+- `LOCALAI_MODELS_DIRNAME`, `LOCALAI_OUTPUTS_DIRNAME` – override subfolder names.
+
+## Endpoints
+- `GET /health` – runtime info.
+- `GET /models/local` – discovered downloaded models.
+- `POST /downloads/enqueue` / `GET /downloads` / `POST /downloads/cancel`
+- `POST /generate` – Stable Diffusion XL text-to-image.

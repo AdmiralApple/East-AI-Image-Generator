@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+requests
+python-multipart
+aiofiles
+tqdm
+typing-extensions
+pillow
+
+[generation]
+torch
+diffusers
+transformers
+safetensors
+accelerate

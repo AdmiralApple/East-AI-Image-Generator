@@ -1,0 +1,8 @@
+node_modules
+.DS_Store
+dist
+target
+apps/backend/.venv
+__pycache__
+*.pyc
+.env
