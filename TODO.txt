@@ -1,0 +1,4 @@
+add link from cards to website
+add download indicator
+add downloaded model manager, including option to open folder where models are located
+fix menu when clicking a card

@@ -9,7 +9,15 @@ export function ModelCardView({ model, onSelect }: Props) {
   return (
     <div className="model-card" onClick={() => onSelect(model)}>
       {model.thumbnailUrl ? (
-        <img src={model.thumbnailUrl} alt={model.name} loading="lazy" />
+        <img
+          src={model.thumbnailUrl}
+          alt={model.name}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          onError={(e) => {
+            (e.currentTarget as HTMLImageElement).style.display = "none";
+          }}
+        />
       ) : (
         <div
           style={{

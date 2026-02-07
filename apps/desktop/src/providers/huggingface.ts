@@ -17,14 +17,17 @@ function hfSort(sort: SortOption): string {
 
 function resolveThumbnail(item: any): string | undefined {
   const thumb = item.cardData?.thumbnail;
-  if (thumb && typeof thumb === "string" && thumb.startsWith("http")) return thumb;
+  if (thumb && typeof thumb === "string") {
+    if (thumb.startsWith("http")) return thumb;
+    if (thumb.startsWith("/")) return `https://huggingface.co${thumb}`;
+  }
   const preview = (item.siblings || []).find(
     (s: any) => typeof s.rfilename === "string" && /preview|thumb|thumbnail/i.test(s.rfilename)
   );
   if (preview?.rfilename) {
     return `https://huggingface.co/${item.modelId}/resolve/main/${preview.rfilename}`;
   }
-  return undefined;
+  return "https://huggingface.co/front/assets/huggingface_logo-noborder.svg";
 }
 
 function mapFiles(modelId: string, siblings: any[]): ModelVersionFile[] {

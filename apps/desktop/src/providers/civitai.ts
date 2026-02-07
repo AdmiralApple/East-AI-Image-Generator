@@ -3,6 +3,7 @@ import { backend } from "../api/backend";
 import type { Provider, SortOption } from "./types";
 
 const CIVITAI_API = "https://civitai.com/api/v1";
+const CIVITAI_IMG_HOST = "https://image.civitai.com";
 
 function civitaiSort(sort: SortOption): string {
   switch (sort) {
@@ -16,6 +17,18 @@ function civitaiSort(sort: SortOption): string {
     default:
       return "Most%20Downloaded";
   }
+}
+
+function resolveThumbnail(item: any): string | undefined {
+  if (item.thumbnailUrl) {
+    if (item.thumbnailUrl.startsWith("http")) return item.thumbnailUrl;
+    if (item.thumbnailUrl.startsWith("/")) return `${CIVITAI_IMG_HOST}${item.thumbnailUrl}`;
+  }
+  const firstImage = item.modelVersions?.[0]?.images?.find((img: any) => img.url);
+  if (firstImage?.url) {
+    return `${firstImage.url}?width=512&height=512&fit=cover`;
+  }
+  return undefined;
 }
 
 function mapVersion(version: any): ModelVersion {
@@ -52,7 +65,7 @@ async function searchModels(query: string, sort: SortOption, page: number): Prom
     baseModel: item.baseModel,
     stats: { downloads: item.stats?.downloadCount, likes: item.stats?.favoriteCount },
     tags: item.tags || [],
-    thumbnailUrl: item.thumbnailUrl,
+    thumbnailUrl: resolveThumbnail(item),
     detailUrl: `https://civitai.com/models/${item.id}`,
     versions: (item.modelVersions || []).map(mapVersion),
   }));
@@ -73,7 +86,7 @@ async function getModelDetails(id: string): Promise<ModelCard | null> {
     baseModel: item.baseModel,
     stats: { downloads: item.stats?.downloadCount, likes: item.stats?.favoriteCount },
     tags: item.tags || [],
-    thumbnailUrl: item.thumbnailUrl,
+    thumbnailUrl: resolveThumbnail(item),
     detailUrl: `https://civitai.com/models/${item.id}`,
     versions: (item.modelVersions || []).map(mapVersion),
   };
